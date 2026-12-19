@@ -1,7 +1,7 @@
 # PRD — Catraca: MVP de venda e operação de ingressos
 
 **Status:** aprovada como baseline para specs, planos e contratos  
-**Versão:** 1.3
+**Versão:** 1.4
 **Data:** 2026-12-14  
 ## 1. Objetivo e contexto
 
@@ -37,7 +37,7 @@ Estas premissas refletem as decisões técnicas adotadas para este projeto, incl
 |---|---|---|---|---|
 | F01 | Identidade e acesso | Cadastro/login/logout de participante; sessão e identidade autenticada; papéis; seed idempotente de dois organizadores e participante; verificação de propriedade/autorização reutilizável | Persistência e configuração da aplicação; nenhuma feature de negócio | R09, R13 |
 | F02 | Eventos e gestão | CRUD de evento enquanto permitido; publicação/cancelamento; vitrine; página de gestão por URL; validação de campos/data; consulta de evento e autorização do organizador | F01: identidade, papel e proprietário autenticado; persistência | R01–R04, R11, R13 |
-| F03 | Ingressos, capacidade e gateway | Serviço de compra compartilhado; reserva atômica; preço congelado no ticket; código único; estados e transições de gateway; listagem do participante; consulta de ocupação/disponibilidade | F01: participante autenticado para vendas na vitrine; F02: evento publicável, preço e capacidade; PostgreSQL | R03, R05–R09, R11 |
+| F03 | Ingressos, capacidade e gateway | Serviço de compra compartilhado; reserva atômica; preço congelado no ticket; código único; estados e transições de gateway; listagem do participante; consulta de ocupação/disponibilidade; mutações cooperam com transação de evento | F01: participante autenticado para vendas na vitrine; F02: evento publicável, preço e capacidade; PostgreSQL | R03, R05–R09, R11 |
 | F04 | API de parceiros | Rotas contratuais `GET /api/partner/events`, `POST /api/partner/events/{eventId}/purchases`, `GET /api/partner/tickets/{ticketId}`; autenticação de chave; mapeamento de erros/status HTTP | F02: eventos vendáveis; F03: compra/ocupação/ticket compartilhados; segredo de parceiro configurado | R02, R05–R08, R11; contrato API |
 | F05 | Check-in e painel | Check-in com mensagens/prioridade fixas; painel com métricas e receita | F01: organizador autenticado/proprietário; F02: estado do evento; F03: tickets, estados, origem, preço pago e check-in | R04, R05, R10–R12 |
 | F06 | Harness e entrega | Comandos de subir/derrubar/gates; seed e verificações de integração; README, `AGENTS.md`, mapa de artefatos, PRD, arquivo de estado e referências dos PRs | Artefatos e interfaces de F01–F05; runtime Node LTS, Docker e Git | Requisitos de harness, avaliação, estado e entrega |
@@ -51,6 +51,14 @@ O contrato abaixo é fixo e será exercitado por HTTP/curl.
 3. `POST /api/partner/events/{eventId}/purchases` recebe `{buyerEmail, cardNumber}`; validação do corpo vem antes da disponibilidade do evento e da capacidade: corpo inválido `422 invalid_request`; evento ausente/rascunho/cancelado `404 event_not_available`; sem vaga `409 sold_out`; sucesso `202` com `{ticketId, code, status: "pending"}`.
 4. `GET /api/partner/tickets/{ticketId}` retorna `{ticketId, code, eventId, status, checkedIn}`; ticket inexistente: `404 ticket_not_found`.
 5. Tickets vendidos pela API contam na capacidade, painel, check-in e cancelamento como os vendidos pela vitrine.
+
+### 4.2 Protocolo transacional entre eventos e tickets
+
+- F02 inicia uma transação com um `PoolClient` de `pg` e bloqueia a linha do evento (`SELECT ... FOR UPDATE`) antes de alterar capacidade ou cancelar.
+- F03 expõe `countOccupied(eventId, client)` e `cancelForEvent(eventId, client)` para usar esse mesmo cliente/transação. F02 não consulta nem altera a tabela de tickets diretamente.
+- `cancelForEvent` altera `confirmed` para `refunded` e `pending` para `cancelled` dentro da transação que marca o evento cancelado.
+- A reserva de F03 abre sua própria transação, bloqueia a mesma linha de evento, valida estado/capacidade/preço, conta tickets ocupantes e insere o ticket pendente antes de confirmar.
+- A ordem de lock é sempre evento → tickets. O chamador é dono do `BEGIN`/`COMMIT`/`ROLLBACK` quando fornece o cliente; os métodos cooperantes não abrem, confirmam nem encerram essa transação.
 
 ## 5. Grafo de dependências e critérios cross-feature
 

@@ -23,4 +23,4 @@ Consumes: F01 principal/owner guard; F03 capacidade/ocupação e coordenação p
 
 ## Concorrência e integrações
 
-Alteração de lotação/cancelamento deve coordenar lock por evento com a reserva de F03 e usar ordem de locks consistente. Cancelamento e transição dos tickets devem ser atômicos/idempotentes ou recuperáveis até o limite de 10 segundos. Vitrine só lista eventos `published` não cancelados.
+F02 abre transação com `PoolClient` de `pg` e bloqueia a linha do evento (`SELECT ... FOR UPDATE`) antes de alterar capacidade ou cancelar. Usa `F03.countOccupied(eventId, client)` para validar nova lotação e `F03.cancelForEvent(eventId, client)` na mesma transação que marca o evento cancelado. F03 não abre/commita essa transação nem modifica o evento diretamente. Reserva de F03 abre a própria transação e bloqueia a mesma linha. Ordem de lock compartilhada: evento → tickets. Cancelamento e transição de tickets ficam atômicos e dentro do limite de 10 segundos. Vitrine só lista eventos `published` não cancelados.
