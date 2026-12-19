@@ -1,4 +1,7 @@
 import express, { type ErrorRequestHandler } from "express";
+import { createAuthRouter } from "./auth/router.js";
+import { PostgresAuthStore } from "./auth/postgres-store.js";
+import { AuthService, createAuthorizationBoundary } from "./auth/service.js";
 import { pool } from "./db/pool.js";
 
 const app = express();
@@ -7,6 +10,10 @@ const port = Number(process.env.PORT ?? 3000);
 app.disable("x-powered-by");
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json({ limit: "16kb" }));
+const auth = new AuthService(new PostgresAuthStore(pool));
+const authorization = createAuthorizationBoundary((sessionToken) => auth.getPrincipal(sessionToken));
+app.locals.authorization = authorization;
+app.use("/auth", createAuthRouter(auth));
 app.use((_request, response, next) => {
   response.setHeader("X-Content-Type-Options", "nosniff");
   response.setHeader("Referrer-Policy", "same-origin");
