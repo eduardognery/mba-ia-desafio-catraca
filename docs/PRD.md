@@ -1,7 +1,7 @@
 # PRD — Catraca: MVP de venda e operação de ingressos
 
 **Status:** aprovada como baseline para specs, planos e contratos  
-**Versão:** 1.0  
+**Versão:** 1.2
 **Data:** 2026-12-14  
 ## 1. Objetivo e contexto
 
@@ -20,13 +20,13 @@ As regras normativas R01–R13 são preservadas e detalhadas nos critérios dest
 
 ### 3.1 Premissas técnicas adotadas
 
-- Node.js/TypeScript e PostgreSQL, executados localmente com Docker Compose.
+- Node.js/TypeScript, Express e PostgreSQL via `pg`/SQL, executados localmente com Docker Compose; páginas HTML são renderizadas no servidor.
 - Compras de todos os canais usam o mesmo domínio de tickets e a reserva serializada por evento em transação PostgreSQL.
 - Gateway simulado como padrão. A resposta é assíncrona; o aceite da compra não aguarda o gateway.
 - Identificadores são strings opacas (`evt_…`, `tkt_…`); código de ingresso é único e distinto do ID.
-- Comandos pretendidos: `docker compose up -d`, `docker compose down` e `npm run gates`.
+- Comandos públicos: `docker compose up -d --wait`, `docker compose down` e `npm run gates`.
 
-Estas premissas refletem as decisões técnicas adotadas para este projeto.
+Estas premissas refletem as decisões técnicas adotadas para este projeto, incluindo Express + `pg` aprovados para o harness e produto.
 
 ## 4. Features, contratos providos e consumidos
 

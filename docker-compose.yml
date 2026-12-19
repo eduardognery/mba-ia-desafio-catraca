@@ -1,0 +1,53 @@
+name: catraca
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-catraca}
+      POSTGRES_USER: ${POSTGRES_USER:-catraca}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-catraca_local_demo_only}
+    ports:
+      - "${DB_HOST_PORT:-5433}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: ${POSTGRES_DB:-catraca}
+      PGUSER: ${POSTGRES_USER:-catraca}
+      PGPASSWORD: ${DB_PASSWORD:-catraca_local_demo_only}
+      SESSION_SECRET: ${SESSION_SECRET:-local-only-session-secret-change-for-non-demo-use}
+      PARTNER_API_KEY: ${PARTNER_API_KEY:-catraca-local-partner-demo-key}
+      SEED_ORGANIZER_A_EMAIL: ${SEED_ORGANIZER_A_EMAIL:-organizador-a@catraca.local}
+      SEED_ORGANIZER_A_PASSWORD: ${SEED_ORGANIZER_A_PASSWORD:-OrganizadorA-local-demo-2026}
+      SEED_ORGANIZER_B_EMAIL: ${SEED_ORGANIZER_B_EMAIL:-organizador-b@catraca.local}
+      SEED_ORGANIZER_B_PASSWORD: ${SEED_ORGANIZER_B_PASSWORD:-OrganizadorB-local-demo-2026}
+      SEED_PARTICIPANT_EMAIL: ${SEED_PARTICIPANT_EMAIL:-participante@catraca.local}
+      SEED_PARTICIPANT_PASSWORD: ${SEED_PARTICIPANT_PASSWORD:-Participante-local-demo-2026}
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+volumes:
+  postgres_data:

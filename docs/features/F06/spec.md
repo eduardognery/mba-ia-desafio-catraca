@@ -5,8 +5,8 @@
 
 ## Decisões e interfaces
 
-- Runtime Node.js LTS; Compose inicia serviços necessários, inclusive PostgreSQL; gateway simulado padrão e sem credenciais externas.
-- Comandos públicos: `docker compose up -d`, `docker compose down`, `npm run gates`. Seed idempotente é executada pela subida ou incluída no fluxo automatizado equivalente.
+- Runtime Node.js LTS; Express e `pg`/SQL; Compose inicia serviços necessários, inclusive PostgreSQL; gateway simulado padrão e sem credenciais externas.
+- Comandos públicos: `docker compose up -d --wait`, `docker compose down`, `npm run gates`. Seed idempotente é executada pela subida ou incluída no fluxo automatizado equivalente.
 - Nenhum segredo real; segredo de parceiro/sessões de demonstração configurado localmente e documentado de forma controlada no README conforme entrega.
 - `npm run gates` inclui lint/typecheck/testes, contratos HTTP, integração e concorrência; gates não dependem de estado de execução anterior.
 - README documenta endereços, pré-requisitos, credenciais de seed, chave API, comandos e mapa de PRD/features/relatórios/estado/AGENTS/PRs.

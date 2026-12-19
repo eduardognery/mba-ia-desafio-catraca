@@ -1,6 +1,6 @@
 # F04 — Spec: API de parceiros
 
-**Estado:** contrato compartilhado aprovado pelo usuário; spec restante em draft para handoff.  
+**Estado:** contrato compartilhado e stack HTTP/persistência aprovados; spec restante em draft para handoff.
 **Responsabilidade:** adaptador HTTP autenticado para listagem de eventos, compra unitária e consulta de ticket.
 
 ## Interface HTTP externa
@@ -12,7 +12,7 @@
 
 ## Decisões de fronteira
 
-Controller/route handler não reserva vaga nem altera tickets diretamente: converte HTTP em chamada ao `TicketingService` F03 e consultas F02. O serviço interno retorna erros de domínio tipados; adaptador os traduz para status/corpos acima. `availableSeats` deriva de F03. `startsAt` é serializado como ISO-8601 com offset; preço em inteiros de centavos. Segredo vem de configuração, nunca de código.
+Express implementa os route handlers e middleware; validação de entrada é explícita antes de domínio e resposta. Handler não reserva vaga nem altera tickets diretamente: converte HTTP em chamada ao `TicketingService` F03 e consultas F02. O serviço interno retorna erros de domínio tipados; adaptador os traduz para status/corpos acima. `availableSeats` deriva de F03. `startsAt` é serializado como ISO-8601 com offset; preço em inteiros de centavos. Segredo vem de configuração, nunca de código.
 
 ## Dependências
 

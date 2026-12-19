@@ -1,0 +1,30 @@
+{
+  "name": "catraca",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "start:container": "npm run db:migrate && npm run db:seed && npm run start",
+    "dev": "npm run build && npm run start",
+    "db:migrate": "node --env-file-if-exists=.env dist/db/migrate.js",
+    "db:seed": "node --env-file-if-exists=.env dist/db/seed.js",
+    "test": "node --test",
+    "gates": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.5",
+    "typescript": "^5.9.2"
+  }
+}

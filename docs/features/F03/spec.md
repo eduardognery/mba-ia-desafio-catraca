@@ -1,6 +1,6 @@
 # F03 — Spec: Ingressos, capacidade e gateway
 
-**Estado:** contrato compartilhado aprovado pelo usuário; spec restante em draft para handoff.  
+**Estado:** contrato compartilhado e stack de persistência aprovados; spec restante em draft para handoff.
 **Responsabilidade:** domínio único de tickets, reserva de vaga, preço pago, códigos e transições de pagamento, consumido pela vitrine e API.
 
 ## Modelo compartilhado proposto
@@ -17,11 +17,11 @@ type Ticket = {
 
 `priceCents` é inteiro positivo; o cartão não é persistido. Somente `pending` e `confirmed` ocupam vaga. Disponibilidade = `0` para cancelado, caso contrário `capacity - count(pending, confirmed)` (nunca negativa). `declined`, `cancelled` e `refunded` não ocupam vaga. Código de check-in é único.
 
-## API interna proposta
+## API interna aprovada
 
 `TicketingService.reserve({ eventId, channel, participantId?, buyerEmail, cardNumber }): Promise<Ticket>`; a mesma operação é usada pelos adaptadores Web e Partner. `getById(ticketId)`, `listForParticipant(participantId)`, `countOccupied(eventId)`, `getAvailableSeats(eventId)` e `cancelForEvent(eventId)` completam a fronteira compartilhada. Serviços do consumidor não acessam tabelas de tickets diretamente.
 
-Reserva em transação `READ COMMITTED`: bloquear evento, validar `published`/não cancelado, contar tickets ocupantes, rejeitar se lotado, persistir `pending` com `priceCents` capturado e commit. Antes/depois do commit, o simulador deriva resultado e atraso do sufixo do cartão; após o commit agenda apenas resultado/horário, sem persistir o cartão. A linha de evento é o mutex comum a compra, redução de lotação e cancelamento; callback só altera ticket ainda `pending` em evento não cancelado. Cancelamento converte tickets ocupantes conforme status em até 10 s.
+Reserva em transação `READ COMMITTED` usando um `PoolClient` de `pg`: bloquear evento com `SELECT ... FOR UPDATE`, validar `published`/não cancelado, contar tickets ocupantes, rejeitar se lotado, persistir `pending` com `priceCents` capturado e commit. Todas as instruções da transação usam o mesmo cliente checked-out; nunca misturar `pool.query` com esta transação. Antes/depois do commit, o simulador deriva resultado e atraso do sufixo do cartão; após o commit agenda apenas resultado/horário, sem persistir o cartão. A linha de evento é o mutex comum a compra, redução de lotação e cancelamento; callback só altera ticket ainda `pending` em evento não cancelado. Cancelamento converte tickets ocupantes conforme status em até 10 s.
 
 ## Gateway
 

@@ -7,7 +7,7 @@
 
 | Item | Mapeia PRD | Ação/comando | Resultado esperado | Evidência |
 |---|---|---|---|---|
-| F06-CT1 | F06-AC1; cross F01→F06, F02→F06, F03→F06 | Em clone limpo, `docker compose up -d`; consultar health/URL; autenticar seed; depois `docker compose down` e verificar containers/portas; subir de novo. | Serviço acessível com seed sem passos manuais; teardown remove recursos iniciados; segunda subida funciona. | Logs, health, login, `docker compose ps`, checagem de portas. |
+| F06-CT1 | F06-AC1; cross F01→F06, F02→F06, F03→F06 | Em clone limpo, `docker compose up -d --wait`; consultar URL; autenticar seed; depois `docker compose down` e verificar containers/portas; subir de novo. | Serviço saudável e acessível com seed sem passos manuais; teardown remove recursos iniciados; segunda subida funciona. | Logs, health, login, `docker compose ps`, checagem de portas. |
 | F06-CT2 | F06-AC2; cross F01–F05→F06 | Rodar `npm run gates` em branch principal limpa. | Lint/typecheck/testes/contratos/integração passam e incluem gate de rajadas. | Saída integral e código de saída. |
 | F06-CT3 | F06-AC3; cross F04→F06 | Conferir README/AGENTS e navegar cada caminho do mapa; confirmar endpoints e credenciais de demonstração listados. | Todos artefatos citados existem e instruções são suficientes para avaliador. | Checklist de caminhos/seções e links de PR. |
 | F06-CT4 | F06-AC4 | Para cada feature, comparar autor/escopo do implementador e avaliador; conferir relatório em commit avaliado e histórico do caminho. | Avaliação independente, metadados/evidências completos e relatório não alterado depois do commit. | Identidade das sessões/agentes, relatório e saída de `git log` do arquivo. |

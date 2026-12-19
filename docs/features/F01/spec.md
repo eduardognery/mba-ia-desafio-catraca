@@ -8,7 +8,7 @@
 - Participante pode cadastrar-se e autenticar-se; organizadores são provisionados exclusivamente pela seed.
 - A aplicação distingue `participant` e `organizer`; autorização é validada no servidor em todas as operações privadas.
 - Sessão é opaca, armazenada em cookie `HttpOnly`, `SameSite=Lax`; usar `Secure` quando HTTPS estiver habilitado.
-- E-mail de conta é normalizado antes da unicidade/consulta; senha nunca é persistida em texto claro. Algoritmo/parâmetros de hash e ORM permanecem escolhas de implementação no setup, sem alterar a interface desta spec.
+- E-mail de conta é normalizado antes da unicidade/consulta; senha nunca é persistida em texto claro. Usar `scrypt` do módulo `node:crypto`; sessão não depende de sessão em memória do processo.
 - F01 não implementa compra, gestão de evento, check-in ou painel.
 
 ## Modelo e interfaces providos

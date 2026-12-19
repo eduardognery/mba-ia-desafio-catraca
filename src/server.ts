@@ -1,0 +1,75 @@
+import express, { type ErrorRequestHandler } from "express";
+import { pool } from "./db/pool.js";
+
+const app = express();
+const port = Number(process.env.PORT ?? 3000);
+
+app.disable("x-powered-by");
+app.use(express.urlencoded({ extended: false }));
+app.use(express.json({ limit: "16kb" }));
+app.use((_request, response, next) => {
+  response.setHeader("X-Content-Type-Options", "nosniff");
+  response.setHeader("Referrer-Policy", "same-origin");
+  next();
+});
+
+app.get("/", (_request, response) => {
+  response.status(200).type("html").send(`<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Catraca</title>
+  </head>
+  <body>
+    <main>
+      <h1>Catraca</h1>
+      <p>Ambiente iniciado. As features do produto serão integradas nas próximas etapas.</p>
+    </main>
+  </body>
+</html>`);
+});
+
+app.get("/health", async (_request, response, next) => {
+  try {
+    await pool.query("SELECT 1");
+    response.status(200).json({ status: "ok", database: "ok" });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.use((_request, response) => {
+  response.status(404).json({ error: "not_found" });
+});
+
+const errorHandler: ErrorRequestHandler = (error, _request, response, _next) => {
+  console.error("Unhandled request error", error);
+  if (response.headersSent) return;
+  response.status(500).json({ error: "internal_error" });
+};
+app.use(errorHandler);
+
+const server = app.listen(port, "0.0.0.0", () => {
+  console.log(`Catraca listening on port ${port}.`);
+});
+
+let shuttingDown = false;
+function shutdown(signal: string): void {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  console.log(`Received ${signal}; shutting down.`);
+  server.close((error) => {
+    if (error) {
+      console.error("HTTP server shutdown failed", error);
+      process.exitCode = 1;
+    }
+    void pool.end().catch((poolError: unknown) => {
+      console.error("PostgreSQL pool shutdown failed", poolError);
+      process.exitCode = 1;
+    });
+  });
+}
+
+process.once("SIGINT", () => shutdown("SIGINT"));
+process.once("SIGTERM", () => shutdown("SIGTERM"));
