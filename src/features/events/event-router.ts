@@ -5,7 +5,8 @@ export type EventRouterDependencies = {
   service: EventService;
   principalForRequest: (request: Request) => Principal | null | Promise<Principal | null>;
   /** F05 owns the implementation and may provide its event-management section here. */
-  renderManagementExtension?: (event: Event) => string;
+  renderManagementExtension?: (event: Event, checkInMessage?: string) => string | Promise<string>;
+  checkInTicket?: (eventId: string, code: string) => Promise<string>;
 };
 
 const esc = (value: unknown): string => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]!);
@@ -48,7 +49,7 @@ function errorPage(error: unknown): { status: number; html: string } {
 }
 
 export function createEventRouter(dependencies: EventRouterDependencies): Router {
-  const { service, principalForRequest, renderManagementExtension } = dependencies;
+  const { service, principalForRequest, renderManagementExtension, checkInTicket } = dependencies;
   const router = Router();
 
   const requireOrganizer = async (request: Request): Promise<Principal | null> => {
@@ -103,8 +104,23 @@ export function createEventRouter(dependencies: EventRouterDependencies): Router
       if (!event) return response.status(404).type("html").send(layout("Evento não encontrado", "<p>Evento indisponível.</p>"));
       const locked = event.status === "cancelled";
       const controls = locked ? "<p>Este evento foi cancelado e não pode mais ser alterado.</p>" : `${eventForm(`/manage/events/${encodeURIComponent(event.id)}`, event)}<form method="post" action="/manage/events/${encodeURIComponent(event.id)}/publish"><button type="submit">Publicar</button></form><form method="post" action="/manage/events/${encodeURIComponent(event.id)}/cancel"><button type="submit">Cancelar evento</button></form>`;
-      const integration = renderManagementExtension ? renderManagementExtension(event) : "";
+      const integration = renderManagementExtension ? await renderManagementExtension(event) : "";
       response.status(200).type("html").send(layout(`Gestão: ${event.name}`, `<p>Status: ${esc(event.status)}</p>${controls}<section aria-label="Integrações de gestão">${integration}</section>`));
+    } catch (error) { const page = errorPage(error); response.status(page.status).type("html").send(page.html); }
+  });
+
+  router.post("/manage/events/:eventId/check-in", async (request, response) => {
+    const principal = await requireOrganizer(request);
+    if (!principal) return response.status(403).type("html").send(layout("Acesso negado", "<p>É necessário entrar como organizador.</p>"));
+    try {
+      const event = await service.getOwnedEvent(principal, request.params.eventId!);
+      if (!event) return response.status(404).type("html").send(layout("Evento não encontrado", "<p>Evento indisponível.</p>"));
+      if (!checkInTicket || !renderManagementExtension) return response.status(404).type("html").send(layout("Check-in indisponível", "<p>Operação não configurada.</p>"));
+      const rawCode = (request.body as Record<string, unknown> | undefined)?.code;
+      const code = typeof rawCode === "string" ? rawCode.trim() : "";
+      const message = await checkInTicket(event.id, code);
+      const integration = await renderManagementExtension(event, message);
+      response.status(200).type("html").send(layout(`Gestão: ${event.name}`, `<p>Status: ${esc(event.status)}</p><section aria-label="Integrações de gestão">${integration}</section>`));
     } catch (error) { const page = errorPage(error); response.status(page.status).type("html").send(page.html); }
   });
 

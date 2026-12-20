@@ -1,8 +1,12 @@
-import express, { type ErrorRequestHandler } from "express";
+import express, { type ErrorRequestHandler, type Request } from "express";
 import { createAuthRouter } from "./auth/router.js";
 import { PostgresAuthStore } from "./auth/postgres-store.js";
 import { AuthService, createAuthorizationBoundary } from "./auth/service.js";
 import { pool } from "./db/pool.js";
+import { createEventRouter } from "./features/events/event-router.js";
+import { createEventService } from "./features/events/event-service.js";
+import { createManagementExtension } from "./features/check-in/management-extension.js";
+import { createTicketingService } from "./features/tickets/ticketing-service.js";
 
 const app = express();
 const port = Number(process.env.PORT ?? 3000);
@@ -19,6 +23,32 @@ app.use((_request, response, next) => {
   response.setHeader("Referrer-Policy", "same-origin");
   next();
 });
+
+function sessionToken(request: Request): string | null {
+  const header = request.headers.cookie;
+  if (!header) return null;
+  for (const part of header.split(";")) {
+    const separator = part.indexOf("=");
+    if (separator < 0 || part.slice(0, separator).trim() !== "catraca_session") continue;
+    try { return decodeURIComponent(part.slice(separator + 1).trim()); } catch { return null; }
+  }
+  return null;
+}
+
+const tickets = createTicketingService({ pool });
+const events = createEventService({
+  pool,
+  countOccupied: tickets.countOccupied,
+  cancelForEvent: tickets.cancelForEvent,
+  authorizeOwner: (principal, ownerId) => principal.role === "organizer" && principal.id === ownerId,
+});
+const managementExtension = createManagementExtension(tickets);
+app.use(createEventRouter({
+  service: events,
+  principalForRequest: (request) => authorization.resolvePrincipal(sessionToken(request)),
+  renderManagementExtension: managementExtension.render,
+  checkInTicket: managementExtension.checkIn,
+}));
 
 app.get("/", (_request, response) => {
   response.status(200).type("html").send(`<!doctype html>

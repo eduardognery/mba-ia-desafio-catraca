@@ -8,6 +8,14 @@ export type Ticket = {
   channel: TicketChannel; code: string; status: TicketStatus; priceCents: number;
   checkedIn: boolean; createdAt: string;
 };
+export type EventTicketPanel = {
+  confirmed: number;
+  pending: number;
+  checkedIn: number;
+  availableSeats: number;
+  revenueCents: number;
+  refunded: number;
+};
 export type ReserveInput = {
   eventId: string; channel: TicketChannel; participantId?: string; buyerEmail: string; cardNumber: string;
 };
@@ -142,6 +150,62 @@ export function createTicketingService({ pool, scheduleGateway }: TicketingServi
       );
       const event = result.rows[0];
       return !event || event.status === "cancelled" ? 0 : Math.max(0, event.capacity - event.occupied);
+    },
+
+    async getEventPanel(eventId: string): Promise<EventTicketPanel | null> {
+      const result = await pool.query<{
+        capacity: number; status: string; confirmed: number; pending: number;
+        checked_in: number; revenue_cents: number; refunded: number;
+      }>(
+        `SELECT e.capacity, e.status,
+                count(t.id) FILTER (WHERE t.status = 'confirmed')::int AS confirmed,
+                count(t.id) FILTER (WHERE t.status = 'pending')::int AS pending,
+                count(t.id) FILTER (WHERE t.status = 'confirmed' AND t.checked_in)::int AS checked_in,
+                coalesce(sum(t.price_cents) FILTER (WHERE t.status = 'confirmed'), 0)::int AS revenue_cents,
+                count(t.id) FILTER (WHERE t.status = 'refunded')::int AS refunded
+         FROM events e LEFT JOIN tickets t ON t.event_id = e.id
+         WHERE e.id = $1 GROUP BY e.id`, [eventId],
+      );
+      const row = result.rows[0];
+      if (!row) return null;
+      const occupied = row.confirmed + row.pending;
+      return {
+        confirmed: row.confirmed,
+        pending: row.pending,
+        checkedIn: row.checked_in,
+        availableSeats: row.status === "cancelled" ? 0 : Math.max(0, row.capacity - occupied),
+        revenueCents: row.revenue_cents,
+        refunded: row.refunded,
+      };
+    },
+
+    async checkIn(eventId: string, code: string): Promise<"invalid" | "cancelled" | "unconfirmed" | "used" | "accepted"> {
+      return withTransaction(pool, async (client) => {
+        const ticketLookup = await client.query<TicketRow>(
+          `SELECT ${ticketColumns} FROM tickets WHERE code = $1`, [code],
+        );
+        const candidate = ticketLookup.rows[0];
+        if (!candidate || candidate.event_id !== eventId) return "invalid";
+
+        const event = await client.query<{ status: string }>(
+          "SELECT status FROM events WHERE id = $1 FOR UPDATE", [eventId],
+        );
+        if (event.rows[0]?.status === "cancelled") return "cancelled";
+
+        const lockedTicket = await client.query<TicketRow>(
+          `SELECT ${ticketColumns} FROM tickets WHERE id = $1 FOR UPDATE`, [candidate.id],
+        );
+        const ticket = lockedTicket.rows[0];
+        if (!ticket || ticket.event_id !== eventId) return "invalid";
+        if (ticket.status !== "confirmed") return "unconfirmed";
+        if (ticket.checked_in) return "used";
+
+        const updated = await client.query(
+          "UPDATE tickets SET checked_in = true WHERE id = $1 AND status = 'confirmed' AND checked_in = false RETURNING id",
+          [ticket.id],
+        );
+        return updated.rowCount === 1 ? "accepted" : "used";
+      });
     },
 
     async countOccupied(eventId: string, client: PoolClient): Promise<number> {
