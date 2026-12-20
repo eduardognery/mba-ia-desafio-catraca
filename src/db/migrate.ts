@@ -1,6 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pool } from "./pool.js";
+import { findAppliedMigration } from "./migration-compat.js";
 
 async function migrate(): Promise<void> {
   await pool.query(`
@@ -19,14 +20,13 @@ async function migrate(): Promise<void> {
     const client = await pool.connect();
     try {
       await client.query("BEGIN");
-      const alreadyApplied = await client.query(
-        "SELECT 1 FROM schema_migrations WHERE name = $1",
-        [name],
-      );
-      if (alreadyApplied.rowCount === 0) {
+      const appliedName = await findAppliedMigration(client, name);
+      if (!appliedName) {
         const sql = await readFile(resolve(directory, name), "utf8");
         await client.query(sql);
         await client.query("INSERT INTO schema_migrations (name) VALUES ($1)", [name]);
+      } else if (appliedName !== name) {
+        await client.query("INSERT INTO schema_migrations (name) VALUES ($1) ON CONFLICT (name) DO NOTHING", [name]);
       }
       await client.query("COMMIT");
     } catch (error) {

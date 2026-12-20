@@ -14,6 +14,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 COPY --from=build /app/dist ./dist
+COPY --from=build /app/src/features/events/validation.js ./dist/features/events/validation.js
 COPY --from=build /app/db ./db
 EXPOSE 3000
 CMD ["npm", "run", "start:container"]
