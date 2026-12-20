@@ -15,16 +15,22 @@
     "db:migrate": "node --env-file-if-exists=.env dist/db/migrate.js",
     "db:seed": "node --env-file-if-exists=.env dist/db/seed.js",
     "test": "node --test",
-    "gates": "npm run build && npm run typecheck && npm test"
+    "lint": "eslint src test scripts",
+    "test:contract": "node --test test/features/partners/partner-router.test.js",
+    "test:integration": "node --test test/f06-harness.test.js test/db/migration-compat.test.js",
+    "test:burst": "node scripts/evaluate-f03.mjs",
+    "gates": "npm run lint && npm run build && npm run typecheck && npm test && npm run test:contract && npm run test:integration && npm run test:burst"
   },
   "dependencies": {
     "express": "^5.1.0",
     "pg": "^8.16.3"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/express": "^5.0.3",
     "@types/node": "^24.0.0",
     "@types/pg": "^8.15.5",
+    "eslint": "^10.17.0",
     "typescript": "^5.9.2"
   }
 }

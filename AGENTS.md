@@ -10,9 +10,12 @@
 
 Comandos públicos:
 
-- Subir/reconstruir aplicação, banco e seed e aguardar healthchecks: `docker compose up -d --build --wait` (use após checkout/troca de commit para não executar uma imagem antiga)
+- Subir aplicação, banco e seed e aguardar healthchecks: `docker compose up -d --wait`
+- Reconstruir a imagem após mudanças locais de código, quando necessário: `docker compose build app`
 - Derrubar os serviços iniciados: `docker compose down`
-- Gates disponíveis no scaffold (typecheck e Node test runner): `npm run gates`. Gates de contrato, integração e concorrência serão acrescentados com as features correspondentes.
+- Gates: `npm run gates` (lint, build/typecheck, testes, contratos HTTP, integração e rajadas; os passos runtime requerem o stack local ativo).
+
+Estado final: F01–F05 aprovadas conforme `project-state.json`; F06 finalizada quanto ao harness e à entrega, aguardando avaliação independente aprovada para transição formal do estado.
 
 Não declare um gate aprovado sem executá-lo e guardar evidência adequada.
 

@@ -60,7 +60,7 @@ test("the delivery gate is database-independent and the Docker startup owns migr
   const packageJson = JSON.parse(await fs.readFile(new URL("../package.json", import.meta.url), "utf8"));
   const compose = await fs.readFile(new URL("../docker-compose.yml", import.meta.url), "utf8");
   const state = JSON.parse(await fs.readFile(new URL("../project-state.json", import.meta.url), "utf8"));
-  assert.equal(packageJson.scripts.gates, "npm run build && npm run typecheck && npm test");
+  assert.equal(packageJson.scripts.gates, "npm run lint && npm run build && npm run typecheck && npm test && npm run test:contract && npm run test:integration && npm run test:burst");
   assert.match(packageJson.scripts["start:container"], /db:migrate.*db:seed.*start/);
   assert.match(compose, /condition: service_healthy/);
   assert.match(compose, /test:\s*\[\"CMD\", \"node\", \"-e\", \"fetch\('http:\/\/127\.0\.0\.1:3000\/health'\)/);
