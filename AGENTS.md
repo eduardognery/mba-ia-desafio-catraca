@@ -34,4 +34,4 @@ Não declare um gate aprovado sem executá-lo e guardar evidência adequada.
 - Specs, planos e contratos: `docs/features/F01/` a `docs/features/F06/`.
 - Instruções de agentes: este `AGENTS.md`.
 - Harness/configuração: `docker-compose.yml`, `Dockerfile`, `package.json`, `.env.example`, `db/migrations/` e `src/db/`.
-- Avaliações e estado do projeto serão ligados neste mapa quando implementados.
+- Estado das features e caminhos dos relatórios aprovados mais recentes: `project-state.json`.

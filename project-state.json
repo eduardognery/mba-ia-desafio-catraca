@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-20",
+  "features": {
+    "F01": {
+      "status": "approved",
+      "latestApprovedReport": "docs/features/F01/evidence/independent-review-2026-12-20.md"
+    },
+    "F02": {
+      "status": "approved",
+      "latestApprovedReport": "docs/features/F02/evidence/independent-review-2026-12-20-001.md"
+    },
+    "F03": {
+      "status": "approved",
+      "latestApprovedReport": "docs/features/F03/evidence/independent-review-2026-12-20-002.md"
+    },
+    "F04": {
+      "status": "approved",
+      "latestApprovedReport": "docs/features/F04/evidence/independent-review-2026-12-20-001.md"
+    },
+    "F05": {
+      "status": "approved",
+      "latestApprovedReport": "docs/features/F05/evidence/independent-review-2026-12-20-002.md"
+    },
+    "F06": {
+      "status": "in_progress",
+      "latestApprovedReport": null
+    }
+  }
+}
