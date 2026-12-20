@@ -10,7 +10,7 @@
 
 Comandos públicos:
 
-- Subir aplicação, banco e seed e aguardar healthchecks: `docker compose up -d --wait` (faz build inicial quando necessário)
+- Subir/reconstruir aplicação, banco e seed e aguardar healthchecks: `docker compose up -d --build --wait` (use após checkout/troca de commit para não executar uma imagem antiga)
 - Derrubar os serviços iniciados: `docker compose down`
 - Gates disponíveis no scaffold (typecheck e Node test runner): `npm run gates`. Gates de contrato, integração e concorrência serão acrescentados com as features correspondentes.
 
