@@ -1,0 +1,675 @@
+{
+  "evaluatedAt": "2026-12-20T05:45:12.101Z",
+  "baseUrl": "http://localhost:3000",
+  "result": "APROVADO",
+  "criteria": [
+    {
+      "criterion": "F03-CT1",
+      "result": "APROVADO",
+      "details": {
+        "eventId": "evt_4289547f-0b99-4bc8-aba2-c5216de1c327",
+        "before": {
+          "http": 200,
+          "values": {
+            "Ingressos confirmados": "0",
+            "Ingressos pendentes": "0",
+            "Vagas disponíveis": "5",
+            "Receita confirmada": "R$ 0,00",
+            "Ingressos estornados": "0"
+          }
+        },
+        "purchase": {
+          "channel": "web",
+          "final": "0001",
+          "http": 202,
+          "elapsedMs": 28,
+          "code": "CAT-998C9C6F7F5D331724802F44"
+        },
+        "after": {
+          "Ingressos confirmados": "0",
+          "Ingressos pendentes": "1",
+          "Vagas disponíveis": "4",
+          "Receita confirmada": "R$ 0,00",
+          "Ingressos estornados": "0"
+        },
+        "visibleToParticipant": true
+      }
+    },
+    {
+      "criterion": "F03-CT2",
+      "result": "APROVADO",
+      "details": {
+        "rounds": [
+          {
+            "eventId": "evt_b6fe7292-f166-4631-9a61-d5d1d65df473",
+            "statuses": [
+              202,
+              409,
+              409,
+              409,
+              409,
+              409,
+              202,
+              409,
+              409,
+              409,
+              409,
+              202,
+              202,
+              409,
+              202,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409
+            ],
+            "accepted": [
+              {
+                "ticketId": "tkt_263bf264-3ff7-4bdd-8cc7-a480060ddcb7",
+                "code": "CAT-DC85E4F85FA10ED5A9EF5C54",
+                "status": "pending"
+              },
+              {
+                "ticketId": "tkt_356e77f0-dc15-4a63-b7e1-a30521e4c18e",
+                "code": "CAT-D64B08E46FBBACB767D973EA",
+                "status": "pending"
+              },
+              {
+                "ticketId": "tkt_b7ef2481-caf4-4fb8-bce2-25e874177e6b",
+                "code": "CAT-A2B1455D3118B9584748F2EA",
+                "status": "pending"
+              },
+              {
+                "ticketId": "tkt_14fd06e1-92ad-40b5-b409-5bb4ae4e6d7a",
+                "code": "CAT-BB2CD1550A7588C74DD5BB33",
+                "status": "pending"
+              },
+              {
+                "ticketId": "tkt_eda10c1d-b4f2-4f1a-ac6f-26e432aaf65d",
+                "code": "CAT-09A78482600218A213FD7558",
+                "status": "pending"
+              }
+            ],
+            "panel": {
+              "Ingressos confirmados": "0",
+              "Ingressos pendentes": "5",
+              "Vagas disponíveis": "0",
+              "Receita confirmada": "R$ 0,00",
+              "Ingressos estornados": "0"
+            }
+          },
+          {
+            "eventId": "evt_57600f07-a6ce-4c3a-85a5-68f906353f46",
+            "statuses": [
+              202,
+              202,
+              202,
+              202,
+              202,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409,
+              409
+            ],
+            "accepted": [
+              {
+                "ticketId": "tkt_0521ab0e-5d2c-41e7-bc3d-8118451e23e8",
+                "code": "CAT-546602EFB6BBD4932D766524",
+                "status": "pending"
+              },
+              {
+                "ticketId": "tkt_5354ae23-d42f-40f1-9a10-65007accc5b2",
+                "code": "CAT-679B03A2330B6B1EBD0C687B",
+                "status": "pending"
+              },
+              {
+                "ticketId": "tkt_bc66bcbc-ee52-46fc-b1e6-e890f87ea945",
+                "code": "CAT-47D042000E952ED518084DBA",
+                "status": "pending"
+              },
+              {
+                "ticketId": "tkt_211108df-7462-4d3d-abdd-ab54fde463e2",
+                "code": "CAT-FB67771452C0791F8E0FC4DF",
+                "status": "pending"
+              },
+              {
+                "ticketId": "tkt_9f6998d3-a3cc-4495-8f19-d99baa0e77a0",
+                "code": "CAT-FC055556931924631E49A2AA",
+                "status": "pending"
+              }
+            ],
+            "panel": {
+              "Ingressos confirmados": "0",
+              "Ingressos pendentes": "5",
+              "Vagas disponíveis": "0",
+              "Receita confirmada": "R$ 0,00",
+              "Ingressos estornados": "0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "criterion": "F03-CT3",
+      "result": "APROVADO",
+      "details": {
+        "rounds": [
+          {
+            "eventId": "evt_e089f717-81ee-4c15-8eb3-f15df66347ad",
+            "byChannel": {
+              "partner": {
+                "accepted": [
+                  {
+                    "channel": "partner",
+                    "final": "0001",
+                    "http": 202,
+                    "elapsedMs": 112,
+                    "body": {
+                      "ticketId": "tkt_77448c65-68d1-4a1b-95e1-ae74d2511def",
+                      "code": "CAT-631A3A6D53D667CBA9A03796",
+                      "status": "pending"
+                    }
+                  },
+                  {
+                    "channel": "partner",
+                    "final": "0001",
+                    "http": 202,
+                    "elapsedMs": 149,
+                    "body": {
+                      "ticketId": "tkt_d8a850fd-57e8-4f2b-b370-0a6c8eef3716",
+                      "code": "CAT-15BB52A62B1233419F1575E4",
+                      "status": "pending"
+                    }
+                  },
+                  {
+                    "channel": "partner",
+                    "final": "0001",
+                    "http": 202,
+                    "elapsedMs": 212,
+                    "body": {
+                      "ticketId": "tkt_522bbd94-8ac9-4a2c-a526-3ea9b2559c3e",
+                      "code": "CAT-F1D9BEF3A2DD8C08B5970658",
+                      "status": "pending"
+                    }
+                  },
+                  {
+                    "channel": "partner",
+                    "final": "0001",
+                    "http": 202,
+                    "elapsedMs": 202,
+                    "body": {
+                      "ticketId": "tkt_6aaef96e-3dd0-445a-9189-887b0db621b4",
+                      "code": "CAT-04EA1704090011F6A20F8586",
+                      "status": "pending"
+                    }
+                  },
+                  {
+                    "channel": "partner",
+                    "final": "0001",
+                    "http": 202,
+                    "elapsedMs": 185,
+                    "body": {
+                      "ticketId": "tkt_3e984d94-bbfc-4ada-92c7-1418f344c4a1",
+                      "code": "CAT-8250E98D93DBC8D157BC824D",
+                      "status": "pending"
+                    }
+                  }
+                ],
+                "rejected": 15
+              },
+              "web": {
+                "accepted": [],
+                "rejected": 20
+              }
+            },
+            "partnerChecks": [
+              {
+                "http": 200,
+                "body": {
+                  "ticketId": "tkt_77448c65-68d1-4a1b-95e1-ae74d2511def",
+                  "code": "CAT-631A3A6D53D667CBA9A03796",
+                  "eventId": "evt_e089f717-81ee-4c15-8eb3-f15df66347ad",
+                  "status": "pending",
+                  "checkedIn": false
+                }
+              },
+              {
+                "http": 200,
+                "body": {
+                  "ticketId": "tkt_d8a850fd-57e8-4f2b-b370-0a6c8eef3716",
+                  "code": "CAT-15BB52A62B1233419F1575E4",
+                  "eventId": "evt_e089f717-81ee-4c15-8eb3-f15df66347ad",
+                  "status": "pending",
+                  "checkedIn": false
+                }
+              },
+              {
+                "http": 200,
+                "body": {
+                  "ticketId": "tkt_522bbd94-8ac9-4a2c-a526-3ea9b2559c3e",
+                  "code": "CAT-F1D9BEF3A2DD8C08B5970658",
+                  "eventId": "evt_e089f717-81ee-4c15-8eb3-f15df66347ad",
+                  "status": "pending",
+                  "checkedIn": false
+                }
+              },
+              {
+                "http": 200,
+                "body": {
+                  "ticketId": "tkt_6aaef96e-3dd0-445a-9189-887b0db621b4",
+                  "code": "CAT-04EA1704090011F6A20F8586",
+                  "eventId": "evt_e089f717-81ee-4c15-8eb3-f15df66347ad",
+                  "status": "pending",
+                  "checkedIn": false
+                }
+              },
+              {
+                "http": 200,
+                "body": {
+                  "ticketId": "tkt_3e984d94-bbfc-4ada-92c7-1418f344c4a1",
+                  "code": "CAT-8250E98D93DBC8D157BC824D",
+                  "eventId": "evt_e089f717-81ee-4c15-8eb3-f15df66347ad",
+                  "status": "pending",
+                  "checkedIn": false
+                }
+              }
+            ],
+            "webAcceptedPersisted": true,
+            "panel": {
+              "Ingressos confirmados": "0",
+              "Ingressos pendentes": "5",
+              "Vagas disponíveis": "0",
+              "Receita confirmada": "R$ 0,00",
+              "Ingressos estornados": "0"
+            }
+          },
+          {
+            "eventId": "evt_450e6865-ca72-4489-87f6-375920a19fc1",
+            "byChannel": {
+              "partner": {
+                "accepted": [
+                  {
+                    "channel": "partner",
+                    "final": "0001",
+                    "http": 202,
+                    "elapsedMs": 152,
+                    "body": {
+                      "ticketId": "tkt_6f688486-a6ff-4aa6-b4ed-86cb72271810",
+                      "code": "CAT-AE776A051829DAFDD32873DF",
+                      "status": "pending"
+                    }
+                  },
+                  {
+                    "channel": "partner",
+                    "final": "0001",
+                    "http": 202,
+                    "elapsedMs": 166,
+                    "body": {
+                      "ticketId": "tkt_13ab6cc4-0a81-44b8-91c9-c16a420f503f",
+                      "code": "CAT-C2C4329FE80B9FE9411C1D86",
+                      "status": "pending"
+                    }
+                  },
+                  {
+                    "channel": "partner",
+                    "final": "0001",
+                    "http": 202,
+                    "elapsedMs": 185,
+                    "body": {
+                      "ticketId": "tkt_cbedd085-8fc9-414d-9ebb-06b596a1c917",
+                      "code": "CAT-928F88312D57CC970351D98B",
+                      "status": "pending"
+                    }
+                  }
+                ],
+                "rejected": 17
+              },
+              "web": {
+                "accepted": [
+                  {
+                    "channel": "web",
+                    "final": "0001",
+                    "http": 202,
+                    "elapsedMs": 178,
+                    "code": "CAT-9B5404F0DFB708D50BAC1013"
+                  },
+                  {
+                    "channel": "web",
+                    "final": "0001",
+                    "http": 202,
+                    "elapsedMs": 198,
+                    "code": "CAT-E8E9C56C3807DCA0C43E0542"
+                  }
+                ],
+                "rejected": 18
+              }
+            },
+            "partnerChecks": [
+              {
+                "http": 200,
+                "body": {
+                  "ticketId": "tkt_6f688486-a6ff-4aa6-b4ed-86cb72271810",
+                  "code": "CAT-AE776A051829DAFDD32873DF",
+                  "eventId": "evt_450e6865-ca72-4489-87f6-375920a19fc1",
+                  "status": "pending",
+                  "checkedIn": false
+                }
+              },
+              {
+                "http": 200,
+                "body": {
+                  "ticketId": "tkt_13ab6cc4-0a81-44b8-91c9-c16a420f503f",
+                  "code": "CAT-C2C4329FE80B9FE9411C1D86",
+                  "eventId": "evt_450e6865-ca72-4489-87f6-375920a19fc1",
+                  "status": "pending",
+                  "checkedIn": false
+                }
+              },
+              {
+                "http": 200,
+                "body": {
+                  "ticketId": "tkt_cbedd085-8fc9-414d-9ebb-06b596a1c917",
+                  "code": "CAT-928F88312D57CC970351D98B",
+                  "eventId": "evt_450e6865-ca72-4489-87f6-375920a19fc1",
+                  "status": "pending",
+                  "checkedIn": false
+                }
+              }
+            ],
+            "webAcceptedPersisted": true,
+            "panel": {
+              "Ingressos confirmados": "0",
+              "Ingressos pendentes": "5",
+              "Vagas disponíveis": "0",
+              "Receita confirmada": "R$ 0,00",
+              "Ingressos estornados": "0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "criterion": "F03-CT4",
+      "result": "APROVADO",
+      "details": {
+        "eventId": "evt_9b23cf77-073c-4e59-84f5-883bca2257b3",
+        "cases": [
+          {
+            "final": "0001",
+            "ticketId": "tkt_2a082590-3256-4637-a5cd-33b5a6cca278",
+            "initialHttp": 202,
+            "initialStatus": "pending",
+            "lastPendingMs": 2253,
+            "terminal": {
+              "status": "confirmed",
+              "elapsedMs": 2361
+            }
+          },
+          {
+            "final": "0002",
+            "ticketId": "tkt_7b5bdcb6-efb4-443e-bdcb-9650b77a1e55",
+            "initialHttp": 202,
+            "initialStatus": "pending",
+            "lastPendingMs": 2762,
+            "terminal": {
+              "status": "declined",
+              "elapsedMs": 2889
+            }
+          },
+          {
+            "final": "0003",
+            "ticketId": "tkt_222f6402-7dbd-4146-ad9f-359f91e20417",
+            "initialHttp": 202,
+            "initialStatus": "pending",
+            "lastPendingMs": 38899,
+            "terminal": {
+              "status": "confirmed",
+              "elapsedMs": 39043
+            }
+          },
+          {
+            "final": "0004",
+            "ticketId": "tkt_29d7b3ef-5a95-49be-a9ea-bf9a6d084eb7",
+            "initialHttp": 202,
+            "initialStatus": "pending",
+            "lastPendingMs": 39433,
+            "terminal": {
+              "status": "declined",
+              "elapsedMs": 39540
+            }
+          },
+          {
+            "final": "0005",
+            "ticketId": "tkt_cc16c7a2-2aa7-495e-84f5-9e1dfeb57cb3",
+            "initialHttp": 202,
+            "initialStatus": "pending",
+            "lastPendingMs": 2998,
+            "terminal": {
+              "status": "declined",
+              "elapsedMs": 3107
+            }
+          }
+        ]
+      }
+    },
+    {
+      "criterion": "F03-CT5",
+      "result": "APROVADO",
+      "details": {
+        "eventId": "evt_5129e8cc-9ce3-4784-bed7-014bfb69e1d4",
+        "web": {
+          "channel": "web",
+          "final": "0001",
+          "http": 202,
+          "elapsedMs": 10,
+          "code": "CAT-DA1515D9CBDC7636C253C3CE"
+        },
+        "partner": {
+          "channel": "partner",
+          "final": "0001",
+          "http": 202,
+          "elapsedMs": 7,
+          "body": {
+            "ticketId": "tkt_852040bb-65fb-4996-8e3d-5f84848c25f9",
+            "code": "CAT-D245A7DB44A426B547D852FA",
+            "status": "pending"
+          }
+        },
+        "partnerLookup": {
+          "http": 200,
+          "body": {
+            "ticketId": "tkt_852040bb-65fb-4996-8e3d-5f84848c25f9",
+            "code": "CAT-D245A7DB44A426B547D852FA",
+            "eventId": "evt_5129e8cc-9ce3-4784-bed7-014bfb69e1d4",
+            "status": "pending",
+            "checkedIn": false
+          }
+        },
+        "participantHasWeb": true,
+        "participantHasPartner": false,
+        "missing": {
+          "http": 404,
+          "body": {
+            "error": "ticket_not_found"
+          }
+        }
+      }
+    },
+    {
+      "criterion": "F03-CT6",
+      "result": "APROVADO",
+      "details": {
+        "eventId": "evt_3238f575-c185-455b-a5c6-c586f49e5a39",
+        "first": {
+          "channel": "web",
+          "final": "0001",
+          "http": 202,
+          "elapsedMs": 8,
+          "code": "CAT-BDFC987AF238FE3EDC16FBF6"
+        },
+        "second": {
+          "channel": "web",
+          "final": "0001",
+          "http": 202,
+          "elapsedMs": 9,
+          "code": "CAT-2C8AA91BD8DE7FC96228759F"
+        },
+        "firstConfirmed": {
+          "http": 200,
+          "status": "confirmed",
+          "elapsedMs": 3189
+        },
+        "secondConfirmed": {
+          "http": 200,
+          "status": "confirmed",
+          "elapsedMs": 4643
+        },
+        "editHttp": 303,
+        "pricesVisible": true,
+        "panelBefore": {
+          "Ingressos confirmados": "2",
+          "Ingressos pendentes": "0",
+          "Vagas disponíveis": "3",
+          "Receita confirmada": "R$ 36,00",
+          "Ingressos estornados": "0"
+        },
+        "cancel": {
+          "http": 303,
+          "elapsedMs": 11
+        },
+        "panelAfter": {
+          "Ingressos confirmados": "0",
+          "Ingressos pendentes": "0",
+          "Vagas disponíveis": "0",
+          "Receita confirmada": "R$ 0,00",
+          "Ingressos estornados": "2"
+        }
+      }
+    },
+    {
+      "criterion": "F03-CT7",
+      "result": "APROVADO",
+      "details": {
+        "eventId": "evt_835d93ff-6b46-4199-ac5a-330cdbe65f20",
+        "slow": {
+          "channel": "partner",
+          "final": "0003",
+          "http": 202,
+          "elapsedMs": 10,
+          "body": {
+            "ticketId": "tkt_44af5560-043a-4663-aad2-ad090ccf2de9",
+            "code": "CAT-972D455EAE3B1013A53379D2",
+            "status": "pending"
+          }
+        },
+        "fast": {
+          "channel": "partner",
+          "final": "0001",
+          "http": 202,
+          "elapsedMs": 8,
+          "body": {
+            "ticketId": "tkt_1a9022eb-9c17-4389-b656-598499539aa0",
+            "code": "CAT-D8634AA8DE424586E933742C",
+            "status": "pending"
+          }
+        },
+        "fastConfirmed": {
+          "http": 200,
+          "body": {
+            "ticketId": "tkt_1a9022eb-9c17-4389-b656-598499539aa0",
+            "code": "CAT-D8634AA8DE424586E933742C",
+            "eventId": "evt_835d93ff-6b46-4199-ac5a-330cdbe65f20",
+            "status": "confirmed",
+            "checkedIn": false
+          },
+          "elapsedMs": 2893
+        },
+        "cancel": {
+          "http": 303,
+          "elapsedMs": 13
+        },
+        "within10s": [
+          {
+            "http": 200,
+            "body": {
+              "ticketId": "tkt_44af5560-043a-4663-aad2-ad090ccf2de9",
+              "code": "CAT-972D455EAE3B1013A53379D2",
+              "eventId": "evt_835d93ff-6b46-4199-ac5a-330cdbe65f20",
+              "status": "cancelled",
+              "checkedIn": false
+            }
+          },
+          {
+            "http": 200,
+            "body": {
+              "ticketId": "tkt_1a9022eb-9c17-4389-b656-598499539aa0",
+              "code": "CAT-D8634AA8DE424586E933742C",
+              "eventId": "evt_835d93ff-6b46-4199-ac5a-330cdbe65f20",
+              "status": "refunded",
+              "checkedIn": false
+            }
+          }
+        ],
+        "repeatedCancel": {
+          "http": 400,
+          "elapsedMs": 10
+        },
+        "afterCallback": [
+          {
+            "http": 200,
+            "body": {
+              "ticketId": "tkt_44af5560-043a-4663-aad2-ad090ccf2de9",
+              "code": "CAT-972D455EAE3B1013A53379D2",
+              "eventId": "evt_835d93ff-6b46-4199-ac5a-330cdbe65f20",
+              "status": "cancelled",
+              "checkedIn": false
+            }
+          },
+          {
+            "http": 200,
+            "body": {
+              "ticketId": "tkt_1a9022eb-9c17-4389-b656-598499539aa0",
+              "code": "CAT-D8634AA8DE424586E933742C",
+              "eventId": "evt_835d93ff-6b46-4199-ac5a-330cdbe65f20",
+              "status": "refunded",
+              "checkedIn": false
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "note": "Harness runtime; avaliador independente deve inspecionar as evidências e registrar seu próprio veredito/relatório."
+}
