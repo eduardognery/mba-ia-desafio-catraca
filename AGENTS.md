@@ -2,7 +2,7 @@
 
 ## Fonte de verdade
 
-- Siga `PRD.md` como baseline de produto, interfaces, dependências, waves e critérios de aceite.
+- Siga `docs/PRD.md` como baseline de produto, interfaces, dependências, waves e critérios de aceite.
 - A spec, o plano e o contrato da feature em `docs/features/Fxx/` definem o handoff específico. Se houver divergência, não crie comportamento novo silenciosamente: registre o conflito e proponha ajuste do PRD/contrato.
 - Preserve os critérios cross-feature e use o domínio único de tickets para os canais Web e Partner.
 
@@ -30,7 +30,7 @@ Não declare um gate aprovado sem executá-lo e guardar evidência adequada.
 
 ## Mapa dos artefatos
 
-- Produto e critérios: `PRD.md`.
+- Produto e critérios: `docs/PRD.md`.
 - Specs, planos e contratos: `docs/features/F01/` a `docs/features/F06/`.
 - Instruções de agentes: este `AGENTS.md`.
 - Harness/configuração: `docker-compose.yml`, `Dockerfile`, `package.json`, `.env.example`, `db/migrations/` e `src/db/`.
