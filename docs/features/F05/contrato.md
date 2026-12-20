@@ -14,3 +14,13 @@
 | F05-CT4 | F05-AC4 | Abrir painel/check-in como proprietário, outro organizador, participante e visitante; tentar post direto do código. | Proprietário acessa; demais não veem números nem operam check-in mesmo por URL direta. | Papel, URL/ação e resposta de autorização. |
 
 **Aprovação:** mensagens, contas, centavos e autorização conferidos por avaliador independente com evidências.
+
+## Interface HTTP acordada para a implementação
+
+- A gestão usa a página existente `GET /manage/events/:eventId`; o painel e o formulário de check-in são renderizados nela.
+- O formulário envia `POST /manage/events/:eventId/check-in` como `application/x-www-form-urlencoded`, campo `code`.
+- A resposta é HTML HTTP 200 com a mensagem literal de check-in e as métricas atualizadas. Código inexistente/de outro evento, evento cancelado, ticket não confirmado, ticket já usado e sucesso são apresentados exatamente como no F05-AC1.
+- A rota verifica papel de organizador e propriedade do evento antes de ler/alterar tickets. Usuário sem papel recebe 403; evento não encontrado ou não pertencente ao principal recebe 404.
+- O domínio permanece no serviço F03: check-in altera `checked_in` atomicamente; o painel agrega tickets sem filtro de canal. Nenhuma migration ou tabela/contador F05 é criada.
+
+**Decisão registrada:** interface confirmada pelo usuário em 2026-12-20. A rota/payload não estavam definidos na versão anterior deste contrato.
