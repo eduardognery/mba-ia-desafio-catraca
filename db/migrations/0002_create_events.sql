@@ -1,4 +1,4 @@
-CREATE TABLE events (
+CREATE TABLE IF NOT EXISTS events (
     id TEXT PRIMARY KEY,
     owner_id TEXT NOT NULL REFERENCES users(id),
     name TEXT NOT NULL CHECK (length(btrim(name)) > 0),
@@ -11,5 +11,5 @@ CREATE TABLE events (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE INDEX events_public_listing_idx ON events (starts_at, id) WHERE status = 'published';
-CREATE INDEX events_owner_idx ON events (owner_id, starts_at, id);
+CREATE INDEX IF NOT EXISTS events_public_listing_idx ON events (starts_at, id) WHERE status = 'published';
+CREATE INDEX IF NOT EXISTS events_owner_idx ON events (owner_id, starts_at, id);

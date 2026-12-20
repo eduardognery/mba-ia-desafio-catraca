@@ -1,5 +1,6 @@
 import { Router, type Request } from "express";
 import type { Event, EventInput, EventService, Principal } from "./event-service.js";
+import type { TicketingService } from "../tickets/ticketing-service.js";
 
 export type EventRouterDependencies = {
   service: EventService;
@@ -7,6 +8,7 @@ export type EventRouterDependencies = {
   /** F05 owns the implementation and may provide its event-management section here. */
   renderManagementExtension?: (event: Event, checkInMessage?: string) => string | Promise<string>;
   checkInTicket?: (eventId: string, code: string) => Promise<string>;
+  tickets?: Pick<TicketingService, "reserve" | "listForParticipant">;
 };
 
 const esc = (value: unknown): string => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]!);
@@ -49,7 +51,7 @@ function errorPage(error: unknown): { status: number; html: string } {
 }
 
 export function createEventRouter(dependencies: EventRouterDependencies): Router {
-  const { service, principalForRequest, renderManagementExtension, checkInTicket } = dependencies;
+  const { service, principalForRequest, renderManagementExtension, checkInTicket, tickets } = dependencies;
   const router = Router();
 
   const requireOrganizer = async (request: Request): Promise<Principal | null> => {
@@ -68,8 +70,37 @@ export function createEventRouter(dependencies: EventRouterDependencies): Router
     try {
       const event = await service.getSellableEvent(request.params.eventId!);
       if (!event) return response.status(404).type("html").send(layout("Evento não encontrado", "<p>Este evento não está disponível.</p>"));
-      response.status(200).type("html").send(layout(event.name, `<p>${esc(event.location)}</p><p>${esc(event.startsAt)}</p><p>${money(event.priceCents)}</p>`));
+      const principal = await principalForRequest(request);
+      const purchase = principal?.role === "participant" && tickets
+        ? `<form method="post" action="/events/${encodeURIComponent(event.id)}/purchases"><label>E-mail do comprador <input type="email" name="buyerEmail" required value="${esc(principal.email ?? "")}"></label><label>Número do cartão de demonstração <input name="cardNumber" inputmode="numeric" pattern="[0-9]{16}" required></label><button type="submit">Comprar ingresso</button></form>`
+        : "<p>Entre como participante para comprar.</p>";
+      response.status(200).type("html").send(layout(event.name, `<p>${esc(event.location)}</p><p>${esc(event.startsAt)}</p><p>${money(event.priceCents)}</p>${purchase}`));
     } catch (error) { next(error); }
+  });
+
+  router.post("/events/:eventId/purchases", async (request, response) => {
+    const principal = await principalForRequest(request);
+    if (!principal || principal.role !== "participant") return response.status(403).type("html").send(layout("Acesso negado", "<p>É necessário entrar como participante.</p>"));
+    if (!tickets) return response.status(404).type("html").send(layout("Compra indisponível", "<p>Operação não configurada.</p>"));
+    const body = request.body as Record<string, unknown>;
+    try {
+      const ticket = await tickets.reserve({ eventId: request.params.eventId!, channel: "web", participantId: principal.id,
+        buyerEmail: typeof body.buyerEmail === "string" ? body.buyerEmail : "", cardNumber: typeof body.cardNumber === "string" ? body.cardNumber : "" });
+      response.status(202).type("html").send(layout("Compra recebida", `<p>Ingresso ${esc(ticket.code)}: ${esc(ticket.status)}.</p><p><a href="/my/tickets">Meus ingressos</a></p>`));
+    } catch (error) {
+      const code = (error as { code?: string })?.code;
+      const status = code === "invalid_request" ? 422 : code === "event_not_available" ? 404 : code === "sold_out" ? 409 : 500;
+      response.status(status).type("html").send(layout("Compra não concluída", `<p>${esc(code ?? "internal_error")}</p>`));
+    }
+  });
+
+  router.get("/my/tickets", async (request, response) => {
+    const principal = await principalForRequest(request);
+    if (!principal || principal.role !== "participant") return response.status(403).type("html").send(layout("Acesso negado", "<p>É necessário entrar como participante.</p>"));
+    if (!tickets) return response.status(404).type("html").send(layout("Ingressos indisponíveis", "<p>Operação não configurada.</p>"));
+    const owned = await tickets.listForParticipant(principal.id);
+    const rows = owned.map((ticket) => `<li>${esc(ticket.eventName ?? ticket.eventId)} — ${esc(ticket.code)} — ${esc(ticket.status)} — ${esc(ticket.priceCents)} centavos</li>`).join("");
+    response.status(200).type("html").send(layout("Meus ingressos", `<ul>${rows || "<li>Nenhum ingresso.</li>"}</ul>`));
   });
 
   router.get("/manage/events", async (request, response) => {

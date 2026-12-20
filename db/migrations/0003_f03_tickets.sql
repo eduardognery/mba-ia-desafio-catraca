@@ -1,4 +1,4 @@
-CREATE TABLE tickets (
+CREATE TABLE IF NOT EXISTS tickets (
     id TEXT PRIMARY KEY,
     event_id TEXT NOT NULL REFERENCES events(id),
     participant_id TEXT REFERENCES users(id),
@@ -11,5 +11,5 @@ CREATE TABLE tickets (
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE INDEX tickets_event_occupancy_idx ON tickets (event_id, status);
-CREATE INDEX tickets_participant_idx ON tickets (participant_id, created_at DESC) WHERE participant_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS tickets_event_occupancy_idx ON tickets (event_id, status);
+CREATE INDEX IF NOT EXISTS tickets_participant_idx ON tickets (participant_id, created_at DESC) WHERE participant_id IS NOT NULL;

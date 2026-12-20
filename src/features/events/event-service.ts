@@ -3,7 +3,7 @@ import type { Pool, PoolClient, QueryResultRow } from "pg";
 import { formatSaoPauloIso, validateEventInput } from "./validation.js";
 
 export type EventStatus = "draft" | "published" | "cancelled";
-export type Principal = { id: string; role: string };
+export type Principal = { id: string; role: string; email?: string; name?: string };
 export type Event = {
   id: string; ownerId: string; name: string; startsAt: string; location: string;
   capacity: number; priceCents: number; status: EventStatus;

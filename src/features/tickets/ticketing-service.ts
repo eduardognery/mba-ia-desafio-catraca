@@ -6,7 +6,7 @@ export type TicketChannel = "web" | "partner";
 export type Ticket = {
   id: string; eventId: string; participantId: string | null; buyerEmail: string;
   channel: TicketChannel; code: string; status: TicketStatus; priceCents: number;
-  checkedIn: boolean; createdAt: string;
+  checkedIn: boolean; createdAt: string; eventName?: string;
 };
 export type EventTicketPanel = {
   confirmed: number;
@@ -23,7 +23,7 @@ export type ReserveInput = {
 type EventRow = QueryResultRow & { id: string; capacity: number; price_cents: number; status: string };
 type TicketRow = QueryResultRow & {
   id: string; event_id: string; participant_id: string | null; buyer_email: string; channel: TicketChannel;
-  code: string; status: TicketStatus; price_cents: number; checked_in: boolean; created_at: Date | string;
+  code: string; status: TicketStatus; price_cents: number; checked_in: boolean; created_at: Date | string; event_name?: string;
 };
 
 export class TicketingError extends Error {
@@ -47,6 +47,7 @@ function toTicket(row: TicketRow): Ticket {
     id: row.id, eventId: row.event_id, participantId: row.participant_id, buyerEmail: row.buyer_email,
     channel: row.channel, code: row.code, status: row.status, priceCents: row.price_cents,
     checkedIn: row.checked_in, createdAt: new Date(row.created_at).toISOString(),
+    ...(row.event_name ? { eventName: row.event_name } : {}),
   };
 }
 
