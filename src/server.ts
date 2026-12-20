@@ -3,6 +3,9 @@ import { createAuthRouter } from "./auth/router.js";
 import { PostgresAuthStore } from "./auth/postgres-store.js";
 import { AuthService, createAuthorizationBoundary } from "./auth/service.js";
 import { pool } from "./db/pool.js";
+import { createEventService } from "./features/events/event-service.js";
+import { createPartnerRouter } from "./features/partners/partner-router.js";
+import { createTicketingService } from "./features/tickets/ticketing-service.js";
 
 const app = express();
 const port = Number(process.env.PORT ?? 3000);
@@ -14,6 +17,14 @@ const auth = new AuthService(new PostgresAuthStore(pool));
 const authorization = createAuthorizationBoundary((sessionToken) => auth.getPrincipal(sessionToken));
 app.locals.authorization = authorization;
 app.use("/auth", createAuthRouter(auth));
+const ticketing = createTicketingService({ pool });
+const events = createEventService({
+  pool,
+  countOccupied: (eventId, client) => ticketing.countOccupied(eventId, client),
+  cancelForEvent: (eventId, client) => ticketing.cancelForEvent(eventId, client),
+  authorizeOwner: (principal, ownerId) => principal.id === ownerId,
+});
+app.use("/api/partner", createPartnerRouter({ apiKey: process.env.PARTNER_API_KEY, events, tickets: ticketing }));
 app.use((_request, response, next) => {
   response.setHeader("X-Content-Type-Options", "nosniff");
   response.setHeader("Referrer-Policy", "same-origin");
