@@ -1,0 +1,184 @@
+{
+    "collectedAtUtc":  "2026-12-20T18:16:09Z",
+    "repository":  "eduardognery/mba-ia-desafio-catraca",
+    "method":  "gh pr view \u003cnumber\u003e --repo eduardognery/mba-ia-desafio-catraca --json number,url,state,isDraft,baseRefName,headRefName,headRefOid,mergeCommit,createdAt,updatedAt,mergedAt,commits",
+    "pullRequests":  [
+                         {
+                             "number":  1,
+                             "url":  "https://github.com/eduardognery/mba-ia-desafio-catraca/pull/1",
+                             "state":  "MERGED",
+                             "isDraft":  false,
+                             "baseRefName":  "main",
+                             "headRefName":  "feature/F01-identidade-acesso",
+                             "headRefOid":  "5da7ba313b316f79bbda274c60c979e92b9e0f09",
+                             "createdAt":  "2026-12-20T01:46:55Z",
+                             "updatedAt":  "2026-12-20T01:48:15Z",
+                             "mergedAt":  "2026-12-20T01:48:15Z",
+                             "mergeCommit":  "4cde4c005d6f8146f11629cf697c922b40e5916a",
+                             "commits":  [
+                                             {
+                                                 "oid":  "feb01b334e6a9151238ab22f297c977d7c4f893f",
+                                                 "authoredDate":  "2026-12-19T21:34:05Z",
+                                                 "committedDate":  "2026-12-19T21:34:05Z",
+                                                 "messageHeadline":  "feat(f01): add identity and access"
+                                             },
+                                             {
+                                                 "oid":  "5da7ba313b316f79bbda274c60c979e92b9e0f09",
+                                                 "authoredDate":  "2026-12-19T22:05:30Z",
+                                                 "committedDate":  "2026-12-19T22:05:30Z",
+                                                 "messageHeadline":  "Avaliação F01"
+                                             }
+                                         ]
+                         },
+                         {
+                             "number":  2,
+                             "url":  "https://github.com/eduardognery/mba-ia-desafio-catraca/pull/2",
+                             "state":  "MERGED",
+                             "isDraft":  false,
+                             "baseRefName":  "main",
+                             "headRefName":  "feature/F02-eventos-gestao",
+                             "headRefOid":  "8b38327e17890263a2cc71b8df2e4ad14df82fb0",
+                             "createdAt":  "2026-12-20T01:47:26Z",
+                             "updatedAt":  "2026-12-20T01:48:38Z",
+                             "mergedAt":  "2026-12-20T01:48:37Z",
+                             "mergeCommit":  "0c4f55ab35ae38b8f9a111af3bfb7ea887d8922e",
+                             "commits":  [
+                                             {
+                                                 "oid":  "9f5db0946117ea40328f96feca216ae2bb0ca6da",
+                                                 "authoredDate":  "2026-12-19T20:43:21Z",
+                                                 "committedDate":  "2026-12-19T20:43:21Z",
+                                                 "messageHeadline":  "docs(F02): timezone de eventos"
+                                             },
+                                             {
+                                                 "oid":  "b2888d19d33fc82d2131ceef73a36f2520b606b7",
+                                                 "authoredDate":  "2026-12-19T20:45:19Z",
+                                                 "committedDate":  "2026-12-19T20:45:19Z",
+                                                 "messageHeadline":  "docs(F02): define shared event-ticket transaction"
+                                             },
+                                             {
+                                                 "oid":  "0a262dfb482f79d1093d3dff41a7789fa462d035",
+                                                 "authoredDate":  "2026-12-19T21:34:39Z",
+                                                 "committedDate":  "2026-12-19T21:34:39Z",
+                                                 "messageHeadline":  "feat(F02): add event lifecycle and management"
+                                             },
+                                             {
+                                                 "oid":  "8b38327e17890263a2cc71b8df2e4ad14df82fb0",
+                                                 "authoredDate":  "2026-12-19T22:10:39Z",
+                                                 "committedDate":  "2026-12-19T22:10:39Z",
+                                                 "messageHeadline":  "Avaliação F02"
+                                             }
+                                         ]
+                         },
+                         {
+                             "number":  3,
+                             "url":  "https://github.com/eduardognery/mba-ia-desafio-catraca/pull/3",
+                             "state":  "MERGED",
+                             "isDraft":  false,
+                             "baseRefName":  "main",
+                             "headRefName":  "feature/F03-ingressos-capacidade-gateway",
+                             "headRefOid":  "aa587e753b751bc29e842477abaf5582cd34aa6f",
+                             "createdAt":  "2026-12-20T02:40:02Z",
+                             "updatedAt":  "2026-12-20T02:40:35Z",
+                             "mergedAt":  "2026-12-20T02:40:34Z",
+                             "mergeCommit":  "4bcd691888ec164a2a424f0761665db0198b7404",
+                             "commits":  [
+                                             {
+                                                 "oid":  "4a92b7c5d1e46cb013cf803e3c30c9b3afe14597",
+                                                 "authoredDate":  "2026-12-20T02:09:59Z",
+                                                 "committedDate":  "2026-12-20T02:09:59Z",
+                                                 "messageHeadline":  "feat(F03): add ticketing capacity and gateway domain"
+                                             },
+                                             {
+                                                 "oid":  "aa587e753b751bc29e842477abaf5582cd34aa6f",
+                                                 "authoredDate":  "2026-12-20T02:28:59Z",
+                                                 "committedDate":  "2026-12-20T02:28:59Z",
+                                                 "messageHeadline":  "Avaliação F03"
+                                             }
+                                         ]
+                         },
+                         {
+                             "number":  4,
+                             "url":  "https://github.com/eduardognery/mba-ia-desafio-catraca/pull/4",
+                             "state":  "MERGED",
+                             "isDraft":  false,
+                             "baseRefName":  "main",
+                             "headRefName":  "feature/F04-api-parceiros",
+                             "headRefOid":  "74ebba61282b22a8fb5b5d0208e14544c595ff69",
+                             "createdAt":  "2026-12-20T03:48:34Z",
+                             "updatedAt":  "2026-12-20T03:48:59Z",
+                             "mergedAt":  "2026-12-20T03:48:58Z",
+                             "mergeCommit":  "d0bb79309c3b4f056f72c28120a5e83007f19209",
+                             "commits":  [
+                                             {
+                                                 "oid":  "9b2057a5e6ffd2952452b6beaf45a6f97b415100",
+                                                 "authoredDate":  "2026-12-20T03:05:21Z",
+                                                 "committedDate":  "2026-12-20T03:05:21Z",
+                                                 "messageHeadline":  "feat(F04): add partner API routes"
+                                             },
+                                             {
+                                                 "oid":  "1e07465ad4c32fd2803f453889fadc41c8590d7a",
+                                                 "authoredDate":  "2026-12-20T03:05:21Z",
+                                                 "committedDate":  "2026-12-20T03:05:21Z",
+                                                 "messageHeadline":  "feat(F04): wire partner API services"
+                                             },
+                                             {
+                                                 "oid":  "ec3ad14c48530e0c6391aa2f3e704c53397c41c4",
+                                                 "authoredDate":  "2026-12-20T03:18:40Z",
+                                                 "committedDate":  "2026-12-20T03:18:40Z",
+                                                 "messageHeadline":  "fix(db): recognize legacy migration names"
+                                             },
+                                             {
+                                                 "oid":  "92883fed7585d346ef6f970808e96bcc00ab64f0",
+                                                 "authoredDate":  "2026-12-20T03:18:41Z",
+                                                 "committedDate":  "2026-12-20T03:18:41Z",
+                                                 "messageHeadline":  "fix(build): include event validation module"
+                                             },
+                                             {
+                                                 "oid":  "74ebba61282b22a8fb5b5d0208e14544c595ff69",
+                                                 "authoredDate":  "2026-12-20T03:39:17Z",
+                                                 "committedDate":  "2026-12-20T03:39:17Z",
+                                                 "messageHeadline":  "Avaliação F04"
+                                             }
+                                         ]
+                         },
+                         {
+                             "number":  5,
+                             "url":  "https://github.com/eduardognery/mba-ia-desafio-catraca/pull/5",
+                             "state":  "MERGED",
+                             "isDraft":  false,
+                             "baseRefName":  "main",
+                             "headRefName":  "feature/F05-checkin-painel",
+                             "headRefOid":  "d759d57823fd5741665572e777c665f26b9eac60",
+                             "createdAt":  "2026-12-20T03:48:38Z",
+                             "updatedAt":  "2026-12-20T03:50:47Z",
+                             "mergedAt":  "2026-12-20T03:50:47Z",
+                             "mergeCommit":  "bca23686246f64100258b58c2e9d963590dfc94f",
+                             "commits":  [
+                                             {
+                                                 "oid":  "7f38f4f3cdeb3a0f15f4e7af4497dc37360456a4",
+                                                 "authoredDate":  "2026-12-20T03:09:35Z",
+                                                 "committedDate":  "2026-12-20T03:09:35Z",
+                                                 "messageHeadline":  "feat(F05): implement check-in and event panel"
+                                             },
+                                             {
+                                                 "oid":  "3fb16272788fabdc32b997c5f0029707a1af4db2",
+                                                 "authoredDate":  "2026-12-20T03:20:50Z",
+                                                 "committedDate":  "2026-12-20T03:20:50Z",
+                                                 "messageHeadline":  "fix(build): emit imported JavaScript source"
+                                             },
+                                             {
+                                                 "oid":  "a5fd0c2197959b8cd8cc795d0ba8ed081114b787",
+                                                 "authoredDate":  "2026-12-20T03:48:13Z",
+                                                 "committedDate":  "2026-12-20T03:48:13Z",
+                                                 "messageHeadline":  "Avaliação F05"
+                                             },
+                                             {
+                                                 "oid":  "d759d57823fd5741665572e777c665f26b9eac60",
+                                                 "authoredDate":  "2026-12-20T03:50:13Z",
+                                                 "committedDate":  "2026-12-20T03:50:13Z",
+                                                 "messageHeadline":  "Merge branch \u0027main\u0027 into feature/F05-checkin-painel"
+                                             }
+                                         ]
+                         }
+                     ]
+}

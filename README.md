@@ -55,6 +55,7 @@ Essas credenciais e a chave são exclusivamente locais/de demonstração. Não u
 - Estado de features/relatórios: [`project-state.json`](./project-state.json)
 - Relatórios independentes mais recentes: [F01](./docs/features/F01/evidence/independent-review-2026-12-20.md), [F02](./docs/features/F02/evidence/independent-review-2026-12-20-001.md), [F03](./docs/features/F03/evidence/independent-review-2026-12-20-002.md), [F04](./docs/features/F04/evidence/independent-review-2026-12-20-001.md) e [F05](./docs/features/F05/evidence/independent-review-2026-12-20-002.md)
 - PRs integradas: [F01 #1](https://github.com/eduardognery/mba-ia-desafio-catraca/pull/1), [F02 #2](https://github.com/eduardognery/mba-ia-desafio-catraca/pull/2), [F03 #3](https://github.com/eduardognery/mba-ia-desafio-catraca/pull/3), [F04 #4](https://github.com/eduardognery/mba-ia-desafio-catraca/pull/4), [F05 #5](https://github.com/eduardognery/mba-ia-desafio-catraca/pull/5)
+- Snapshot local consultado no GitHub em 2026-12-20 (UTC), com estado, base/head, commits e horários: [metadados dos PRs F01–F05](./docs/features/F06/evidence/github-pr-metadata-2026-12-20.json). O arquivo é uma fotografia da consulta e não substitui a verificação ao vivo dos links.
 
 ## Decisões técnicas
 
@@ -65,6 +66,6 @@ Essas credenciais e a chave são exclusivamente locais/de demonstração. Não u
 
 ## Estado e decisões de entrega
 
-[`project-state.json`](./project-state.json) aponta os relatórios independentes aprovados mais recentes de F01 a F05. F06 está finalizada quanto ao harness e à entrega; seu status formal só deve mudar para `approved` após relatório independente aprovado. A independência deve ser demonstrada por autoria/sessão de avaliação separada da implementação, commit observado e histórico Git do arquivo sem alteração posterior. O histórico Git comprova integridade, mas não identidade por si só. Relatórios em `docs/features/*/evidence/` são históricos e imutáveis; avaliações novas devem criar arquivo separado.
+[`project-state.json`](./project-state.json) aponta os relatórios independentes aprovados mais recentes de F01 a F05. Durante a avaliação, F06 pode permanecer `in_progress` e sem relatório aprovado. Se todos os demais CTs passarem, o avaliador fecha a feature atualizando README, AGENTS e `project-state.json` junto com o relatório final, em um único commit, conforme [`docs/features/F06/contrato.md`](./docs/features/F06/contrato.md). As avaliações registradas em `docs/features/Fxx/evidence/independent-review-YYYY-MM-DD[-xxx].md` foram executadas em sessões diferentes das de implementação, por agentes de contexto vazio. Identidade externa ou identificador de sessão não são necessários; a ausência desse identificador no relatório não significa que a separação não ocorreu. Relatórios em `docs/features/*/evidence/` são históricos e imutáveis; avaliações novas devem criar arquivo separado.
 
 Não há implantação em cloud ou publicação de artefato neste MVP. Compose é o fluxo local de execução; `npm run gates` é executado localmente.

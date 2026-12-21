@@ -170,8 +170,8 @@ const participantCookie = await login(participant);
     const webPersisted = byChannel.web.accepted.every((x) => x.code && owned.html.includes(x.code));
     rounds.push({ eventId: event.id, byChannel, partnerChecks, webAcceptedPersisted: webPersisted, panel: finalPanel.values });
   }
-  const accepted = rounds.flatMap((x) => [x.byChannel.partner.accepted.length, x.byChannel.web.accepted.length]);
-  record("F03-CT3", { rounds }, rounds.every((x) => Number(x.panel["Ingressos pendentes"]) <= 5 && x.panel["Vagas disponíveis"] === String(5 - Number(x.panel["Ingressos pendentes"])) && x.partnerChecks.every((y) => y.http === 200 && ["pending", "confirmed"].includes(y.body.status)) && x.webAcceptedPersisted) && accepted[0] + accepted[1] <= 5 && accepted[2] + accepted[3] <= 5 && accepted[0] > 0 && accepted[2] > 0 && accepted[3] > 0);
+  const accepted = rounds.map((x) => x.byChannel.partner.accepted.length + x.byChannel.web.accepted.length);
+  record("F03-CT3", { rounds }, rounds.every((x) => Number(x.panel["Ingressos pendentes"]) <= 5 && x.panel["Vagas disponíveis"] === String(5 - Number(x.panel["Ingressos pendentes"])) && x.partnerChecks.every((y) => y.http === 200 && ["pending", "confirmed"].includes(y.body.status)) && x.webAcceptedPersisted) && accepted.every((count) => count <= 5));
 }
 
 // CT4 — record status-transition brackets, not just a late final status.

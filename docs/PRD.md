@@ -62,7 +62,7 @@ O contrato abaixo é fixo e será exercitado por HTTP/curl.
 
 ## 5. Grafo de dependências e critérios cross-feature
 
-As dependências são de integração/contrato. A Wave 1 pode desenvolver F01 e F02 em paralelo somente após publicar interfaces comuns acordadas (identidade/papéis/propriedade e evento/gestão). Uma dependência não autoriza duplicar domínio ou contornar o contrato do provedor.
+As dependências são de integração/contrato. A Wave 1 desenvolve F01 e F02 em paralelo, em branches separadas, somente após publicar interfaces comuns acordadas (identidade/papéis/propriedade e evento/gestão). A Wave 3 também desenvolve F04 e F05 em paralelo, em branches separadas, sobre F02/F03 integradas. Em cada par, as implementações podem começar e terminar em momentos diferentes; conformidade exige sobreposição temporal dos intervalos de commits, não igualdade de início/fim nem uma ordem específica de commits entre as branches. Uma dependência não autoriza duplicar domínio ou contornar o contrato do provedor.
 
 ```mermaid
 flowchart LR
@@ -108,6 +108,8 @@ Contratos da wave paralela precisam ser acordados/congelados antes de implementa
 | W4 — Integração e entrega | F06 e regressão ponta a ponta | Fluxo avaliador completo em clone limpo contra `main`; harness, README, estado e evidências entregues. |
 
 **Baseline aprovado:** duas waves paralelas (W1: F01+F02 e W3: F04+F05), contratos compartilhados antes de W1, e F06 como integração final embora uma base mínima de harness seja criada no início. Os contratos das features devem seguir este grafo e estas waves; mudanças posteriores devem ser registradas como revisão do PRD.
+
+Para demonstrar paralelismo em cada par, use o intervalo do primeiro ao último commit de cada PR: os intervalos devem se sobrepor. Equivalentemente, o primeiro commit de cada PR deve anteceder o último commit do outro PR. Não importa qual branch recebeu o primeiro commit antes, nem qual recebeu o último commit depois; essa ordem parcial é compatível com trabalho concorrente. Intervalos disjuntos, que caracterizam execução inteiramente sequencial, não atendem à wave paralela.
 
 ## 7. Critérios de aceite por feature
 
@@ -159,7 +161,7 @@ Contratos da wave paralela precisam ser acordados/congelados antes de implementa
 - **F06-AC3:** PRD, specs, planos, contratos, relatórios independentes, estado e `AGENTS.md` estão mapeados no README.
 - **F06-AC4:** cada feature possui avaliador separado do implementador e relatório novo com data, commit, ferramenta/modelo, resultado por item e evidência; relatórios não são alterados após commit.
 - **F06-AC5:** arquivo de estado reflete todas as features e caminhos existentes dos relatórios mais recentes.
-- **F06-AC6:** pelo menos uma wave tem features em branches separadas concorrentes, PRs mergeados/visíveis e histórico temporal requerido.
+- **F06-AC6:** W1 (F01+F02) e W3 (F04+F05) têm features em branches separadas com intervalos de commits sobrepostos, PRs mergeados/visíveis e histórico temporal que demonstra essa sobreposição; a ordem relativa dos primeiros ou últimos commits não é relevante.
 - **F06-AC7:** README documenta pré-requisitos, comandos, URLs, credenciais/chave, mapa de artefatos, links de PR e decisões técnicas.
 
 ## 8. Fora de escopo

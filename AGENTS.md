@@ -15,7 +15,7 @@ Comandos públicos:
 - Derrubar os serviços iniciados: `docker compose down`
 - Gates: `npm run gates` (lint, build/typecheck, testes, contratos HTTP, integração e rajadas; os passos runtime requerem o stack local ativo).
 
-Estado final: F01–F05 aprovadas conforme `project-state.json`; F06 finalizada quanto ao harness e à entrega, aguardando avaliação independente aprovada para transição formal do estado.
+Estado inicial da avaliação: F01–F05 aprovadas conforme `project-state.json`; F06 finalizada quanto ao harness e à entrega, podendo permanecer `in_progress` até o fechamento. Se todos os demais CTs passarem, o avaliador atualiza README, AGENTS e `project-state.json` junto com o relatório final em um único commit, conforme `docs/features/F06/contrato.md`.
 
 Não declare um gate aprovado sem executá-lo e guardar evidência adequada.
 
