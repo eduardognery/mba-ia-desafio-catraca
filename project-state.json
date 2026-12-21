@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-21",
   "features": {
     "F01": {
       "status": "approved",
@@ -23,8 +23,8 @@
       "latestApprovedReport": "docs/features/F05/evidence/independent-review-2026-12-20-002.md"
     },
     "F06": {
-      "status": "in_progress",
-      "latestApprovedReport": null
+      "status": "approved",
+      "latestApprovedReport": "docs/features/F06/evidence/independent-review-2026-12-21-001.md"
     }
   }
 }
