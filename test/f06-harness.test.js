@@ -68,5 +68,5 @@ test("the delivery gate is database-independent and the Docker startup owns migr
     assert.equal(state.features[id].status, "approved");
     await fs.access(new URL(`../${state.features[id].latestApprovedReport}`, import.meta.url));
   }
-  assert.equal(state.features.F06.status, "in_progress");
+  assert.equal(state.features.F06.status, "approved");
 });

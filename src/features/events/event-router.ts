@@ -8,11 +8,11 @@ export type EventRouterDependencies = {
   /** F05 owns the implementation and may provide its event-management section here. */
   renderManagementExtension?: (event: Event, checkInMessage?: string) => string | Promise<string>;
   checkInTicket?: (eventId: string, code: string) => Promise<string>;
-  tickets?: Pick<TicketingService, "reserve" | "listForParticipant">;
+  tickets?: Pick<TicketingService, "reserve" | "listForParticipant" | "getAvailableSeats">;
 };
 
 const esc = (value: unknown): string => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]!);
-const layout = (title: string, body: string): string => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} — Catraca</title></head><body><main><h1>${esc(title)}</h1>${body}</main></body></html>`;
+const layout = (title: string, body: string): string => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} — Catraca</title></head><body><main><nav aria-label="Navegação principal"><a href="/events">Eventos</a> · <a href="/login">Entrar</a> · <a href="/register">Criar conta</a> · <a href="/my/tickets">Meus ingressos</a> · <a href="/manage/events">Gestão</a></nav><h1>${esc(title)}</h1>${body}</main></body></html>`;
 const money = (priceCents: number): string => `R$ ${(priceCents / 100).toFixed(2).replace(".", ",")}`;
 
 function eventFields(event?: Event): string {
@@ -34,9 +34,10 @@ function formValue(body: Record<string, unknown>): EventInput {
   };
 }
 
-function card(event: Event, management = false): string {
+function card(event: Event, management = false, availableSeats?: number): string {
   const url = management ? `/manage/events/${encodeURIComponent(event.id)}` : `/events/${encodeURIComponent(event.id)}`;
-  return `<article><h2><a href="${url}">${esc(event.name)}</a></h2><p>${esc(event.location)} · ${esc(event.startsAt)}</p><p>${money(event.priceCents)}</p></article>`;
+  const availability = !management && availableSeats === 0 ? '<p role="status">Ingressos esgotados</p>' : "";
+  return `<article><h2><a href="${url}">${esc(event.name)}</a></h2><p>${esc(event.location)} · ${esc(event.startsAt)}</p><p>${money(event.priceCents)}</p>${availability}</article>`;
 }
 
 function eventForm(action: string, event?: Event): string {
@@ -62,7 +63,8 @@ export function createEventRouter(dependencies: EventRouterDependencies): Router
   router.get("/events", async (_request, response, next) => {
     try {
       const events = await service.listPublishedEvents();
-      response.status(200).type("html").send(layout("Eventos", events.length ? events.map((event) => card(event)).join("") : "<p>Nenhum evento publicado.</p>"));
+      const cards = await Promise.all(events.map(async (event) => card(event, false, tickets ? await tickets.getAvailableSeats(event.id) : undefined)));
+      response.status(200).type("html").send(layout("Eventos", cards.length ? cards.join("") : "<p>Nenhum evento publicado.</p>"));
     } catch (error) { next(error); }
   });
 
@@ -71,8 +73,11 @@ export function createEventRouter(dependencies: EventRouterDependencies): Router
       const event = await service.getSellableEvent(request.params.eventId!);
       if (!event) return response.status(404).type("html").send(layout("Evento não encontrado", "<p>Este evento não está disponível.</p>"));
       const principal = await principalForRequest(request);
-      const purchase = principal?.role === "participant" && tickets
-        ? `<form method="post" action="/events/${encodeURIComponent(event.id)}/purchases"><label>E-mail do comprador <input type="email" name="buyerEmail" required value="${esc(principal.email ?? "")}"></label><label>Número do cartão de demonstração <input name="cardNumber" inputmode="numeric" pattern="[0-9]{16}" required></label><button type="submit">Comprar ingresso</button></form>`
+      const availableSeats = tickets ? await tickets.getAvailableSeats(event.id) : undefined;
+      const purchase = availableSeats === 0
+        ? '<p role="alert">Ingressos esgotados</p>'
+        : principal?.role === "participant" && tickets
+          ? `<form method="post" action="/events/${encodeURIComponent(event.id)}/purchases"><label>E-mail do comprador <input type="email" name="buyerEmail" required value="${esc(principal.email ?? "")}"></label><label>Número do cartão de demonstração <input name="cardNumber" inputmode="numeric" pattern="[0-9]{16}" required></label><button type="submit">Comprar ingresso</button></form>`
         : "<p>Entre como participante para comprar.</p>";
       response.status(200).type("html").send(layout(event.name, `<p>${esc(event.location)}</p><p>${esc(event.startsAt)}</p><p>${money(event.priceCents)}</p>${purchase}`));
     } catch (error) { next(error); }
@@ -90,7 +95,8 @@ export function createEventRouter(dependencies: EventRouterDependencies): Router
     } catch (error) {
       const code = (error as { code?: string })?.code;
       const status = code === "invalid_request" ? 422 : code === "event_not_available" ? 404 : code === "sold_out" ? 409 : 500;
-      response.status(status).type("html").send(layout("Compra não concluída", `<p>${esc(code ?? "internal_error")}</p>`));
+      const message = code === "sold_out" ? "Ingressos esgotados" : esc(code ?? "internal_error");
+      response.status(status).type("html").send(layout("Compra não concluída", `<p role="alert">${message}</p>`));
     }
   });
 

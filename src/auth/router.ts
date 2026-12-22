@@ -32,17 +32,23 @@ export function createAuthRouter(auth: AuthService): Router {
   const router = Router();
 
   router.post("/register", async (request, response, next) => {
+    const formSubmission = request.is("application/x-www-form-urlencoded");
     const input = principalBody(request.body);
     if (input.name === undefined || input.email === undefined || input.password === undefined) {
+      if (formSubmission) return response.redirect(303, "/register?error=invalid");
       response.status(422).json({ error: "invalid_request" });
       return;
     }
     try {
-      response.status(201).json(await auth.registerParticipant(input.name, input.email, input.password));
+      const principal = await auth.registerParticipant(input.name, input.email, input.password);
+      if (formSubmission) return response.redirect(303, "/login?registered=1");
+      response.status(201).json(principal);
     } catch (error) {
       if (error instanceof InvalidRegistrationError) {
+        if (formSubmission) return response.redirect(303, "/register?error=invalid");
         response.status(422).json({ error: "invalid_request" });
       } else if (error instanceof DuplicateEmailError || (error instanceof Error && error.name === "DuplicateEmailError")) {
+        if (formSubmission) return response.redirect(303, "/register?error=exists");
         response.status(409).json({ error: "email_already_exists" });
       } else {
         next(error);
@@ -51,14 +57,17 @@ export function createAuthRouter(auth: AuthService): Router {
   });
 
   router.post("/login", async (request, response, next) => {
+    const formSubmission = request.is("application/x-www-form-urlencoded");
     const input = principalBody(request.body);
     if (input.email === undefined || input.password === undefined) {
+      if (formSubmission) return response.redirect(303, "/login?error=invalid");
       response.status(422).json({ error: "invalid_request" });
       return;
     }
     try {
       const result = await auth.authenticate(input.email, input.password);
       if (!result) {
+        if (formSubmission) return response.redirect(303, "/login?error=invalid");
         response.status(401).json({ error: "unauthorized" });
         return;
       }
@@ -69,6 +78,10 @@ export function createAuthRouter(auth: AuthService): Router {
         maxAge: 7 * 24 * 60 * 60 * 1000,
         path: "/",
       });
+      if (formSubmission) {
+        response.redirect(303, result.principal.role === "organizer" ? "/manage/events" : "/events");
+        return;
+      }
       response.status(200).json(result.principal);
     } catch (error) {
       next(error);
@@ -79,6 +92,10 @@ export function createAuthRouter(auth: AuthService): Router {
     try {
       await auth.endSession(sessionToken(request));
       response.clearCookie(COOKIE_NAME, { httpOnly: true, sameSite: "lax", secure: request.secure, path: "/" });
+      if (request.is("application/x-www-form-urlencoded")) {
+        response.redirect(303, "/events");
+        return;
+      }
       response.status(204).end();
     } catch (error) {
       next(error);

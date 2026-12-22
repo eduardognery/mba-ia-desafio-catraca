@@ -31,6 +31,10 @@ function sessionToken(request: Request): string | null {
   return null;
 }
 
+function authPage(title: string, content: string): string {
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} — Catraca</title></head><body><main><nav aria-label="Navegação principal"><a href="/events">Eventos</a> · <a href="/login">Entrar</a> · <a href="/register">Criar conta</a></nav><h1>${title}</h1>${content}</main></body></html>`;
+}
+
 export function createApp(dependencies: AppDependencies) {
   const { auth, authorization, pool, events, tickets, managementExtension, partnerApiKey } = dependencies;
   const app = express();
@@ -44,6 +48,22 @@ export function createApp(dependencies: AppDependencies) {
   });
 
   app.locals.authorization = authorization;
+  app.get("/login", (request, response) => {
+    const message = request.query.error === "invalid"
+      ? '<p role="alert">E-mail ou senha inválidos.</p>'
+      : request.query.registered === "1"
+        ? '<p role="status">Conta criada. Entre com seu e-mail e senha.</p>'
+        : "";
+    response.status(200).type("html").send(authPage("Entrar", `${message}<form method="post" action="/auth/login"><label>E-mail <input type="email" name="email" autocomplete="email" required></label><label>Senha <input type="password" name="password" autocomplete="current-password" required></label><button type="submit">Entrar</button></form><p><a href="/register">Criar uma conta de participante</a></p>`));
+  });
+  app.get("/register", (request, response) => {
+    const message = request.query.error === "exists"
+      ? '<p role="alert">Já existe uma conta com este e-mail.</p>'
+      : request.query.error === "invalid"
+        ? '<p role="alert">Confira os dados e tente novamente.</p>'
+        : "";
+    response.status(200).type("html").send(authPage("Criar conta de participante", `${message}<form method="post" action="/auth/register"><label>Nome <input type="text" name="name" autocomplete="name" required></label><label>E-mail <input type="email" name="email" autocomplete="email" required></label><label>Senha <input type="password" name="password" autocomplete="new-password" required></label><button type="submit">Criar conta</button></form><p><a href="/login">Já tem uma conta? Entrar</a></p>`));
+  });
   app.use("/auth", createAuthRouter(auth));
   app.use("/api/partner", createPartnerRouter({ apiKey: partnerApiKey, events, tickets }));
   app.use(createEventRouter({
